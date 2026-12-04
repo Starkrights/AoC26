@@ -1,0 +1,802 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+			[
+				"Request",
+				"Request"
+			]
+		]
+	},
+	"buffers":
+	[
+		{
+			"contents": "import fs from 'node:fs/promises'\n\n\n\n\n\n\nconst rawInput: = await fs.readFile(\"./input.txt\", {encoding: \"utf8\"});\nconst lines = rawInput.split('\\n');\n\n\nconst map = {};\nlet j = 0;\nfor(const line of lines){\n  const id = Number(line)\n  if(id > 1000)\n    console.log(`${id} @ ${j}`);\n  if(!id)\n    continue;\n  if(map[id] == undefined)\n    map[id] = 1;\n  else\n    map[id]++;\n  j++\n}\n\nlet first = {id: null, num: 0};\nlet second = {id: null, num:0};\nlet third = {id: null, num: 0};\n\nlet first_least = {id: null, num: Number.MAX_SAFE_INTEGER};\nlet second_least = {id: null, num: Number.MAX_SAFE_INTEGER};\nlet third_least = {id: null, num: Number.MAX_SAFE_INTEGER};\n\nlet i = 0;\nfor(const id in map){\n  if(map[id] > first.num){\n    third = second;\n    second = first;\n    first.id = id;\n    first.num = map[id];\n  }\n  else if(map[id] > second.num){\n    third = second;\n    second.id = id;\n    second.num = map[id];\n  }\n  else if(map[id] > third.num){\n    third.id = id;\n    third.num = map[id];\n  }\n\n\n  if(map[id] <= first_least.num){\n    third_least.id = second_least.id;\n    third_least.num = second_least.num;\n    second_least.id = first_least.id;\n    second_least.num = first_least.num;\n    first_least.id = id;\n    first_least.num = map[id];\n    first_least.id > 1000 ? console.log(`${id}, ${first_least.id}`) : i++;\n  }\n  else if(map[id] <= second_least.num){\n    third_least.id = second_least.id;\n    third_least.num = second_least.num;\n    second_least.id = id;\n    second_least.num = map[id];\n  }\n  else if(map[id] <= third_least.num){\n    third_least.id = id;\n    third_least.num = map[id];\n  }\n}\n\nconsole.log(`${first.id}, ${second.id}, ${third.id} | ${first.id*second.id*third.id}`);\nconsole.log(`${first_least.id}, ${second_least.id}, ${third_least.id} | ${first_least.id*second_least.id*third_least.id}`);\n",
+			"file": "src/index.ts",
+			"file_size": 1802,
+			"file_write_time": 134408343585844686,
+			"redo_stack":
+			[
+				[
+					17,
+					1,
+					"insert",
+					{
+						"characters": " string"
+					},
+					"BwAAAD0AAAAAAAAAPQAAAAAAAAABAAAAZzwAAAAAAAAAPAAAAAAAAAABAAAAbjsAAAAAAAAAOwAAAAAAAAABAAAAaToAAAAAAAAAOgAAAAAAAAABAAAAcjkAAAAAAAAAOQAAAAAAAAABAAAAdDgAAAAAAAAAOAAAAAAAAAABAAAAczcAAAAAAAAANwAAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAPgAAAAAAAAA+AAAAAAAAAAAAAAAAAPC/"
+				]
+			],
+			"settings":
+			{
+				"buffer_size": 1808,
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					12,
+					1,
+					"insert",
+					{
+						"characters": "\n\n\n\n\n"
+					},
+					"BQAAACIAAAAAAAAAIwAAAAAAAAAAAAAAIwAAAAAAAAAkAAAAAAAAAAAAAAAkAAAAAAAAACUAAAAAAAAAAAAAACUAAAAAAAAAJgAAAAAAAAAAAAAAJgAAAAAAAAAnAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAIgAAAAAAAAAiAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					16,
+					1,
+					"insert",
+					{
+						"characters": ":"
+					},
+					"AQAAADYAAAAAAAAANwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAANgAAAAAAAAA2AAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"contents": "export default function(input: input){}",
+			"file": "src/day1.ts",
+			"file_size": 0,
+			"file_write_time": 134408349257935688,
+			"settings":
+			{
+				"buffer_size": 39,
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"insert",
+					{
+						"characters": "export"
+					},
+					"BgAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAAAAAAAAAAAMAAAAAAAAABAAAAAAAAAAAAAAABAAAAAAAAAAFAAAAAAAAAAAAAAAFAAAAAAAAAAYAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					2,
+					1,
+					"insert",
+					{
+						"characters": " defaut"
+					},
+					"BwAAAAYAAAAAAAAABwAAAAAAAAAAAAAABwAAAAAAAAAIAAAAAAAAAAAAAAAIAAAAAAAAAAkAAAAAAAAAAAAAAAkAAAAAAAAACgAAAAAAAAAAAAAACgAAAAAAAAALAAAAAAAAAAAAAAALAAAAAAAAAAwAAAAAAAAAAAAAAAwAAAAAAAAADQAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAABgAAAAAAAAAGAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					3,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAwAAAAAAAAADAAAAAAAAAABAAAAdA",
+					"AQAAAAAAAAABAAAADQAAAAAAAAANAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					4,
+					1,
+					"insert",
+					{
+						"characters": "lt"
+					},
+					"AgAAAAwAAAAAAAAADQAAAAAAAAAAAAAADQAAAAAAAAAOAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAADAAAAAAAAAAMAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					5,
+					1,
+					"insert",
+					{
+						"characters": " function"
+					},
+					"CQAAAA4AAAAAAAAADwAAAAAAAAAAAAAADwAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAABEAAAAAAAAAAAAAABEAAAAAAAAAEgAAAAAAAAAAAAAAEgAAAAAAAAATAAAAAAAAAAAAAAATAAAAAAAAABQAAAAAAAAAAAAAABQAAAAAAAAAFQAAAAAAAAAAAAAAFQAAAAAAAAAWAAAAAAAAAAAAAAAWAAAAAAAAABcAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAADgAAAAAAAAAOAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					6,
+					1,
+					"insert_snippet",
+					{
+						"contents": "($0)"
+					},
+					"AQAAABcAAAAAAAAAGQAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAFwAAAAAAAAAXAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					8,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AQAAABkAAAAAAAAAGwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAGQAAAAAAAAAZAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					11,
+					1,
+					"insert",
+					{
+						"characters": "input"
+					},
+					"BQAAABgAAAAAAAAAGQAAAAAAAAAAAAAAGQAAAAAAAAAaAAAAAAAAAAAAAAAaAAAAAAAAABsAAAAAAAAAAAAAABsAAAAAAAAAHAAAAAAAAAAAAAAAHAAAAAAAAAAdAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAGAAAAAAAAAAYAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					14,
+					1,
+					"insert",
+					{
+						"characters": ":"
+					},
+					"AQAAAB0AAAAAAAAAHgAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAHQAAAAAAAAAdAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					15,
+					1,
+					"insert",
+					{
+						"characters": " input"
+					},
+					"BgAAAB4AAAAAAAAAHwAAAAAAAAAAAAAAHwAAAAAAAAAgAAAAAAAAAAAAAAAgAAAAAAAAACEAAAAAAAAAAAAAACEAAAAAAAAAIgAAAAAAAAAAAAAAIgAAAAAAAAAjAAAAAAAAAAAAAAAjAAAAAAAAACQAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAHgAAAAAAAAAeAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "src/getinput.ts",
+			"settings":
+			{
+				"buffer_size": 289,
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+			]
+		},
+		{
+			"file": "tsconfig.json",
+			"settings":
+			{
+				"buffer_size": 291,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAIwEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					4,
+					3,
+					"left_delete",
+					null,
+					"AwAAAM4AAAAAAAAAzgAAAAAAAAABAAAAY80AAAAAAAAAzQAAAAAAAAABAAAAcswAAAAAAAAAzAAAAAAAAAABAAAAcw",
+					"AQAAAAAAAAABAAAAzwAAAAAAAADPAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					5,
+					1,
+					"insert",
+					{
+						"characters": "src"
+					},
+					"AwAAAMwAAAAAAAAAzQAAAAAAAAAAAAAAzQAAAAAAAADOAAAAAAAAAAAAAADOAAAAAAAAAM8AAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzAAAAAAAAADMAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		}
+	],
+	"build_system": "",
+	"build_system_choices":
+	[
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"package",
+				"Package Control: List Packages"
+			],
+			[
+				"syntax type",
+				"Set Syntax: TypeScript"
+			],
+			[
+				"install",
+				"Package Control: Install Package"
+			],
+			[
+				"rest",
+				"LSP: Restart Server"
+			],
+			[
+				"browse ",
+				"Preferences: Browse Packages"
+			],
+			[
+				"enable p",
+				"Package Control: Enable Package"
+			],
+			[
+				"install pa",
+				"Package Control: Install Package"
+			],
+			[
+				"remove package",
+				"Package Control: Remove Package"
+			],
+			[
+				"install ",
+				"Package Control: Install Package"
+			],
+			[
+				"lsp",
+				"Preferences: LSP-rust-analyzer Settings"
+			],
+			[
+				"enable",
+				"Package Control: Enable Package"
+			],
+			[
+				"list packages",
+				"Package Control: List Packages"
+			],
+			[
+				"install p",
+				"Package Control: Install Package"
+			],
+			[
+				"syntax: rust",
+				"Set Syntax: Rust"
+			],
+			[
+				"syntax svel",
+				"Set Syntax: Svelte"
+			],
+			[
+				"theme",
+				"UI: Customize Theme"
+			],
+			[
+				"browse pac",
+				"Preferences: Browse Packages"
+			],
+			[
+				"resta",
+				"LSP: Restart Server"
+			],
+			[
+				"remove",
+				"Package Control: Remove Package"
+			],
+			[
+				"docbl",
+				"DocBlockr: Decorate line comment"
+			],
+			[
+				"syntax bash",
+				"Set Syntax: Bash"
+			],
+			[
+				"restart",
+				"LSP: Restart Server"
+			],
+			[
+				"res",
+				"LSP: Restart Server"
+			],
+			[
+				"lsp server",
+				"LSP: Troubleshoot Server"
+			],
+			[
+				"restart s",
+				"LSP: Restart Server"
+			],
+			[
+				"lsp restart",
+				"LSP: Restart Server"
+			],
+			[
+				"c++",
+				"Set Syntax: C++"
+			],
+			[
+				"list pack",
+				"Package Control: List Packages"
+			],
+			[
+				"syntax json",
+				"Set Syntax: JSON"
+			],
+			[
+				"packages",
+				"Package Control: Disable Package"
+			],
+			[
+				"packag",
+				"Package Control: List Packages"
+			],
+			[
+				"packagesync",
+				"PackageSync: Backup/Restore - Restore Packages From Zip (Recommended)"
+			],
+			[
+				"restore",
+				"PackageSync: Backup/Restore - Restore Packages From Zip (Recommended)"
+			],
+			[
+				"color sch",
+				"UI: Customize Color Scheme"
+			],
+			[
+				"PACKAGESYNC restore",
+				"PackageSync: Backup/Restore - Restore Packages From Zip (Recommended)"
+			],
+			[
+				"remove p",
+				"Package Control: Remove Package"
+			],
+			[
+				"package list",
+				"Package Control: List Packages"
+			],
+			[
+				"package control",
+				"Package Control: List Packages"
+			],
+			[
+				"sync settings downlo",
+				"Sync Settings: Download"
+			],
+			[
+				"sync settings edit",
+				"Sync Settings: Edit User Settings"
+			],
+			[
+				"sync",
+				"Sync Settings: Edit User Settings"
+			],
+			[
+				"syntax: c++",
+				"Set Syntax: C++"
+			]
+		],
+		"width": 0.0
+	},
+	"console":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": false,
+		"show_tabs": false,
+		"side_bar_visible": false,
+		"status_bar_visible": false
+	},
+	"expanded_folders":
+	[
+		"/Users/starkrights/Documents/code/repos/AoC26",
+		"/Users/starkrights/Documents/code/repos/AoC26/src"
+	],
+	"file_history":
+	[
+		"/Users/starkrights/Documents/code/repos/AoC26/getinput.ts",
+		"/Users/starkrights/Documents/code/repos/AoC26/AoC26.sublime-project",
+		"/Users/starkrights/Documents/code/repos/last-season/src/main/java/frc/robot/commands/DriveCommands.java",
+		"/Users/starkrights/Downloads/sd_mrvk0v6t1d818oacqb.json",
+		"/Users/starkrights/Documents/code/repos/marketplace/index.js",
+		"/Users/starkrights/Documents/code/repos/BNImmitation/webapp/svelte.config.js",
+		"/Users/starkrights/Documents/code/repos/wikicheating/main.rs",
+		"/Users/starkrights/Documents/code/repos/BNImmitation/frontend/src/App.svelte",
+		"/Users/starkrights/Documents/code/repos/BNImmitation/webapp/src/routes/login/+page.svelte",
+		"/Users/starkrights/Documents/code/repos/BNImmitation/webapp/src/routes/layout.css",
+		"/Users/starkrights/Documents/code/repos/BNImmitation/webapp/src/app.html",
+		"/Users/starkrights/Documents/code/repos/BoothReal/core-backend/src/routes/examRoutes.ts",
+		"/Users/starkrights/Documents/code/repos/BoothReal/frontend/src/pages/Exam/AdaptiveExam.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothReal/stats-service/service_files/adaptive_routes.py",
+		"/Users/starkrights/Documents/code/repos/BoothReal/.env",
+		"/Users/starkrights/Documents/code/repos/BoothReal/scripts/db-tables.sql",
+		"/Users/starkrights/Documents/code/repos/BoothReal/frontend/src/pages/ExamResults.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothReal/frontend/src/pages/Exam/Utilities.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothReal/frontend/src/pages/StudentExams.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothReal/frontend/src/pages/Exam/RegularExam.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/pages/Exam/Types.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/pages/Exam/RegularExam.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/pages/Exam/AdaptiveExam.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/pages/Exam.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/pages/ExamDetail.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/routes/examRoutes.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/lib/api.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/pages/ExamDetail/QuestionList.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/hooks/useTeacherCourses.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/pages/ExamDetail/QuestionList",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/stats-service/adaptiveexamalg.py",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/main.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/vite.config.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/config.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/index.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/package.json",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/util/db.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/app.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/scripts/createAdminUser.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/routes/userRoutes.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/tsconfig.json",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/routes/scripts/createAdmin.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/scripts/db-tables.sql",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/scripts/add-exam-responses.sql",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/routes/authRoutes.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/util/crypto.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/util/apiAuthMiddleware.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/context/AuthContext.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/.env",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/.env.example",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/README.md",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/.notan_e_n_v",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/.old.env",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/.env",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/routes/courseRoutes.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/util/dbTypes.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/stats-service/main.py",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/dist/routes/userRoutes.js",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/routes/loginRoutes.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/dist/util/apiAuthMiddleware.js",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/routes/enrollmentRoutes.ts",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/dist/app.js",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/dist/index.js",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/App.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/pages/Courses.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/config.json",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/config.json.example",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/.gitignore",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/package.json",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/src/pages/Home.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/tsconfig.node.json",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/config.json",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/tsconfig.app.json",
+		"/Users/starkrights/Documents/code/repos/kattis_asm_3.cpp",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/scripts/create-db.sql",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/docs/project-planning/overview.md",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/App.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/core-backend/src/main.tsx",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/package-lock.json",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/index.html",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/.gitignore",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/stats-service/.gitignore",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/frontend/.gitignore",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/docs/project-planning/client project statement.md",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/WORKFLOW.md",
+		"/Users/starkrights/Documents/code/repos/BoothAdaptiveAssessment/backend/.gitignore",
+		"/Users/starkrights/Documents/code/repos/apt-scraper/index.js",
+		"/Users/starkrights/Library/Application Support/Sublime Text/Packages/User/SyncSettings.sublime-settings",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/response.hpp",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/HTTP/HttpHandler.hpp",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/HTTP/HttpHandler.cpp",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/Thread/ThreadPool.cpp",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/server.cpp",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/www/team.html",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/HTTP/HttpParser.hpp",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/HTTP/HttpParser.cpp",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/request_handler.cpp",
+		"/Users/starkrights/Documents/code/repos/pagefault-viewer/main.cpp",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/request_handler.h",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/HttpParser.cpp",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/HttpHandler.cpp",
+		"/Users/starkrights/Documents/code/repos/multishreaded-SYSTEMs/ThreadPool.cpp",
+		"/Users/starkrights/Documents/code/repos/os-fileio/file-io_original.cpp",
+		"/Users/starkrights/Documents/code/repos/os-fileio/fileio.cpp"
+	],
+	"find":
+	{
+		"height": 49.0
+	},
+	"find_in_files":
+	{
+		"height": 0.0,
+		"where_history":
+		[
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": false,
+		"find_history":
+		[
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": false,
+		"replace_history":
+		[
+		],
+		"reverse": false,
+		"scrollbar_highlights": true,
+		"show_context": true,
+		"use_buffer2": true,
+		"use_gitignore": true,
+		"whole_word": false,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"sheets":
+			[
+				{
+					"buffer": 0,
+					"file": "src/index.ts",
+					"selected": true,
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1808,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								53,
+								53
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/JavaScript/TypeScript.sublime-syntax",
+							"tab_size": 2,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "src/day1.ts",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 39,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								36,
+								36
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/JavaScript/TypeScript.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "src/getinput.ts",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 289,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								91,
+								91
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/JavaScript/TypeScript.sublime-syntax",
+							"tab_size": 2,
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "tsconfig.json",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 291,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								209,
+								209
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/JSON/JSON.sublime-syntax",
+							"tab_size": 2,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"stack_multiselect": false,
+					"type": "text"
+				}
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 32.0
+	},
+	"input":
+	{
+		"height": 45.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.LSP Log Panel":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"output.diagnostics":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"output.find_results":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"output.mdpopups":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"pinned_build_system": "",
+	"project": "AoC26.sublime-project",
+	"replace":
+	{
+		"height": 60.0
+	},
+	"save_all_on_build": true,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_symbol":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+	},
+	"show_minimap": true,
+	"show_open_files": false,
+	"show_tabs": true,
+	"side_bar_visible": true,
+	"side_bar_width": 242.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}
